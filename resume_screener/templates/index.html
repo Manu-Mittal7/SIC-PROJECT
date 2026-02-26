@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Automated Resume Screening System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Automated Resume Screening System</h1>
+        <p class="subtitle"> 
+            Please upload PDF resumes for the <strong>Python Developer</strong> role below.
+        </p>
+    </header>
+
+    <section class="upload-section">
+        <h2>Upload Candidate Resumes</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            <label for="resumes">
+                Kindly upload one or more resumes in PDF format:
+            </label>
+
+            <input type="file" name="resumes" id="resumes" 
+                   multiple accept=".pdf" required>
+
+            <button type="submit">Screen Resumes</button>
+        </form>
+    </section>
+
+    {% if results %}
+    <section class="results-section">
+        <h2>Candidate Ranking Results</h2>
+        <p class="result-info">
+            The resumes have been evaluated based on relevance to the Python Developer role.
+        </p>
+
+        <ol class="ranking-list">
+        {% for resume, score in results %}
+            <li>
+                <span class="candidate-name">{{ resume }}</span>
+                <span class="score">Score: {{ score }}</span>
+            </li>
+        {% endfor %}
+        </ol>
+    </section>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

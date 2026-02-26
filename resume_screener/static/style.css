@@ -1,0 +1,169 @@
+/* ===== Global Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #4e73df, #1cc88a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== Main Container ===== */
+.container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 750px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* ===== Header ===== */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #666;
+}
+
+/* ===== Sections ===== */
+section {
+    margin-top: 25px;
+}
+
+section h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #4e73df;
+}
+
+/* ===== Form Styling ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    font-size: 14px;
+    color: #555;
+}
+
+input[type="file"] {
+    padding: 10px;
+    border: 2px dashed #4e73df;
+    border-radius: 8px;
+    background-color: #f8f9fc;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+input[type="file"]:hover {
+    background-color: #e2e6f5;
+}
+
+button {
+    padding: 12px;
+    background-color: #4e73df;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: #2e59d9;
+    transform: translateY(-2px);
+}
+
+/* ===== Results Section ===== */
+.results-section {
+    margin-top: 30px;
+}
+
+.result-info {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.ranking-list {
+    list-style-position: inside;
+}
+
+.ranking-list li {
+    background: #f8f9fc;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s ease;
+}
+
+.ranking-list li:hover {
+    background-color: #e2e6f5;
+}
+
+.candidate-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.score {
+    font-weight: bold;
+    color: #1cc88a;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    section h2 {
+        font-size: 18px;
+    }
+
+    .ranking-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
